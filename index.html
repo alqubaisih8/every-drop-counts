@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EVERY DROP COUNTS. HMQ DEVELOPMENT</title>
+<meta name="claude:search" content="An independent water-awareness website, in English, Arabic and French, about the 2026 UN Water Conference in Abu Dhabi and how the UAE manages water in the desert. Visitors read short facts, play mini-games (catch clean drops, a quiz, a higher-or-lower water footprint game, a daily water calculator) and make a water-saving pledge. Deep sea-blue and sand colours with an illustrated desert coast scene.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: awareness poster, hopeful and clear, made for young people and families
+   IDEA a Gulf coast water poster: desert meets sea, a single drop as the emblem
+   PICTURE layered scene of dunes, Abu Dhabi skyline, desalination plant and sea under a giant drop
+   COLOUR deep Gulf blue ground, sand support, UAE red accent, white
+   TYPE Readex Pro (Arabic and Latin display) + Rubik
+   LAYOUT title and live status across the top, full-bleed scene beneath; bands below; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071a2b);--ink:light-dark(#0b1f33,#e8f1f8);--muted:light-dark(#46596c,#a9bccd);--panel:light-dark(#eef4fa,#0d2740);--line:light-dark(#d3e0ec,#1d3d5c);--sea:#0b5aa0;--deep:#062a4a;--sand:#f1d7a3;--red:#d7262e;--green:#00843d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,"Readex Pro",system-ui,sans-serif;overflow-x:clip}
+html[lang=ar] body{font-family:"Readex Pro",Tahoma,sans-serif;line-height:1.7}
+h1,h2,h3{font-family:"Readex Pro",Rubik,sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:1.3}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:14px}
+h3{font-size:20px;margin-bottom:6px;line-height:1.2}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;color:var(--muted)}
+nav{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;border-bottom:1px solid #ffffff22}
+nav .wrap{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;padding:8px max(5vw,16px);direction:ltr}
+.brand{font-family:"Readex Pro";font-size:18px;font-weight:700;display:flex;align-items:center;gap:8px}
+.links{display:flex;flex-wrap:wrap;gap:0 14px;margin-left:auto}
+.links a{text-decoration:none;font-size:15px;padding:8px 4px;opacity:.85}
+.links a:hover,.links a:focus-visible{opacity:1;text-decoration:underline}
+.lang{display:flex;border:1px solid #ffffff55;border-radius:999px;overflow:hidden}
+.lang button{min-height:40px;min-width:44px;padding:4px 12px;border:0;background:transparent;color:#fff;font:600 14px "Readex Pro",Rubik,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--deep)}
+.logo{display:flex;align-items:center;flex:none;height:44px}
+.logo img{height:38px;width:auto;display:block}
+.disc{background:#fff4d6;color:#3d2a05;border-bottom:1px solid #e2c58c;font-size:14px;padding:10px max(5vw,16px)}
+.disc p{max-width:1240px;margin:0 auto}
+.hero{background:var(--deep);color:#fff;padding:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end;padding:clamp(28px,4vw,56px) max(5vw,16px) 0;max-width:1240px;margin:0 auto}
+.hero h1{font-size:clamp(36px,5.4vw,64px)}
+.hero p{color:#cfe2f3;font-size:17px;margin-top:14px}
+.live{background:#ffffff12;border:1px solid #ffffff2a;border-radius:14px;padding:16px 18px}
+.live .st{display:flex;align-items:center;gap:8px;font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px #d7262e44;flex:none}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin-top:12px}
+.figs div{font-size:14px;color:#cfe2f3}
+.figs strong{display:block;font:700 26px/1.2 "Readex Pro";color:#fff;white-space:nowrap}
+.scene{display:block;width:100%;height:clamp(220px,34vw,400px)}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--red);color:#fff;font:600 16px Rubik,"Readex Pro",sans-serif;border:0;cursor:pointer;text-decoration:none}
+.cta.alt{background:transparent;border:2px solid currentColor}
+.cta:hover{filter:brightness(1.1)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card p{margin:0;color:var(--muted)}
+.k{font:700 30px/1.2 "Readex Pro";color:var(--sea);white-space:nowrap}
+:root[data-theme=dark] .k{color:#6fb6f2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .k{color:#6fb6f2}}
+.tl{position:relative;height:96px;margin:28px 0 8px;direction:ltr}
+.tl .axis{position:absolute;left:0;right:0;top:40px;height:6px;border-radius:3px;background:var(--line)}
+.tl .dec{position:absolute;top:36px;height:14px;border-radius:7px;background:color-mix(in srgb,var(--sea) 35%,transparent)}
+.tl .m{position:absolute;top:22px;transform:translateX(-50%);text-align:center;font-size:14px;width:120px}
+.tl .m i{display:block;width:16px;height:16px;border-radius:50%;margin:10px auto 6px;background:var(--sea);border:3px solid var(--bg)}
+.tl .m.now i{background:var(--red)}
+.tl .m b{display:block;font-family:"Readex Pro"}
+.tl .m.up{top:-6px}
+.tl .m.up i{margin:4px auto 10px}
+.sand{background:var(--sand);color:#2b1d07}
+.sand .card{background:#fff8e8;border-color:#e2c58c}
+.sand .card p,.sand .lead{color:#5c4520}
+.bar{display:flex;height:54px;border-radius:12px;overflow:hidden;margin:14px 0 8px}
+.bar span{display:flex;align-items:center;padding:0 12px;color:#fff;font-weight:600;white-space:nowrap;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.route{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.route div{flex:1 1 150px;background:#fff8e8;border:1px solid #e2c58c;border-radius:12px;padding:12px 14px;font-size:15px}
+.route div b{display:block;font-family:"Readex Pro"}
+.goals{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.goals li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;align-items:baseline;border-bottom:1px solid #e2c58c;padding-bottom:10px}
+.goals strong{font:700 26px "Readex Pro";color:var(--red);white-space:nowrap}
+.drops{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;margin:14px 0;direction:ltr}
+.drops i{aspect-ratio:1;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#9cc3e4}
+.drops i.f{background:var(--sea)}
+.drops i.h{background:linear-gradient(90deg,var(--sea) 50%,#9cc3e4 50%)}
+.play{background:var(--deep);color:#fff}
+.play .lead{color:#cfe2f3}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tabs button{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid #ffffff55;background:transparent;color:#fff;font:500 15px Rubik,"Readex Pro",sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:#fff;color:var(--deep);border-color:#fff}
+.game{background:#0c3a63;border:1px solid #ffffff22;border-radius:18px;padding:clamp(14px,2.5vw,24px)}
+.game[hidden]{display:none}
+.cv{position:relative;height:min(62vh,440px);border-radius:12px;overflow:hidden;touch-action:none}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%}
+.ov{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:10px;background:#062a4acc;padding:16px}
+.ov[hidden]{display:none}
+.ov h3{font-size:28px}
+.hud{display:flex;flex-wrap:wrap;gap:6px 20px;margin-bottom:10px;font-weight:500}
+.hud>span{white-space:nowrap}
+.toast{position:absolute;left:12px;right:12px;bottom:12px;background:#fffffff0;color:var(--deep);border-radius:10px;padding:8px 12px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+.q{font:600 clamp(20px,2.6vw,26px)/1.3 "Readex Pro";margin:6px 0 16px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts button{min-height:52px;text-align:start;padding:10px 14px;border-radius:12px;border:2px solid #ffffff40;background:#ffffff10;color:#fff;font:16px Rubik,"Readex Pro",sans-serif;cursor:pointer}
+.opts button:hover:not(:disabled){background:#ffffff22}
+.opts button.ok{background:var(--green);border-color:var(--green)}
+.opts button.no{background:var(--red);border-color:var(--red)}
+.why{margin-top:14px;color:#cfe2f3;min-height:3em}
+.prog{height:8px;border-radius:4px;background:#ffffff22;overflow:hidden;margin-bottom:10px}
+.prog i{display:block;height:100%;background:var(--sand);transition:width .3s}
+.hl{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:stretch}
+.item{background:#ffffff10;border:1px solid #ffffff30;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.item .nm{font:600 22px/1.3 "Readex Pro"}
+.item .lt{font:700 30px "Readex Pro";color:var(--sand);white-space:nowrap}
+.vs{align-self:center;font:700 20px "Readex Pro";opacity:.7}
+.calc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+.sl{display:grid;gap:4px;margin-bottom:14px}
+.sl label{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.sl output{font-weight:600;white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--sand);cursor:pointer}
+.tank{position:relative;height:280px;border:3px solid #ffffffaa;border-top:0;border-radius:0 0 22px 22px;overflow:hidden;background:#ffffff08}
+.tank .w{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#5fb0ef,#0b5aa0);transition:height .4s}
+.tank .ln{position:absolute;left:0;right:0;border-top:2px dashed var(--sand);font-size:13px;color:var(--sand);padding:2px 8px}
+.big{font:700 clamp(40px,6vw,60px)/1.1 "Readex Pro";white-space:nowrap}
+.pl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.pl label{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;min-height:44px}
+.pl input{width:22px;height:22px;flex:none;accent-color:var(--sea);margin:2px 0 0}
+.pl label:has(input:checked){border-color:var(--sea);box-shadow:inset 0 0 0 1px var(--sea)}
+footer{background:#041b30;color:#cfe2f3;font-size:15px}
+footer .grid3{gap:24px}
+footer h3{color:#fff;font-size:17px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.fdisc{border:1px solid #ffffff33;border-radius:12px;padding:14px 16px;margin-top:28px;max-width:1240px;margin-inline:auto}
+.fdisc p{margin:0;max-width:none}
+.small{font-size:13px;color:var(--muted)}
+footer .small{color:#9fb7cc}
+@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.links{order:4;width:100%;margin-left:0}.lang{margin-left:auto}}
+@media(max-width:720px){.hero .top,.grid2,.calc{grid-template-columns:minmax(0,1fr)}.tl .m{width:90px;font-size:13px}}
+@media(max-width:600px){.grid3,.opts,.pl{grid-template-columns:minmax(0,1fr)}.links a{font-size:14px}.hl{grid-template-columns:minmax(0,1fr)}.vs{justify-self:center}.drops{grid-template-columns:repeat(10,minmax(0,1fr))}.bar span{font-size:13px;padding:0 6px}.tank{height:200px}.brand{font-size:16px}.lang button{padding:4px 9px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@keyframes wave{to{transform:translateX(-200px)}}
+.wv{animation:wave 9s linear infinite}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap">
+<span class="brand"><svg width="20" height="26" viewBox="0 0 20 26" aria-hidden="true"><path d="M10 0C6 7 1 12 1 17a9 9 0 0 0 18 0C19 12 14 7 10 0Z" fill="#5fb0ef"/></svg><span data-i="n0">Every Drop Counts</span></span>
+<div class="links" dir="auto"><a href="#summit" data-i="n1">The summit</a><a href="#uae" data-i="n2">UAE &amp; water</a><a href="#world" data-i="n3">The world</a><a href="#play" data-i="n4">Play</a><a href="#pledge" data-i="n5">Pledge</a></div>
+<div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ar" aria-pressed="false" lang="ar">عربي</button><button data-l="fr" aria-pressed="false">FR</button></div>
+<div class="logo"><img src="hmq-logo-white.png" alt="HMQ Development"></div>
+</div></nav>
+
+<div class="disc" role="note"><p data-i="dis"><b>Independent app.</b> Every Drop Counts is made by HMQ Development, a private company. We are not the UAE government or the United Nations, we do not speak for them, and this is not an official conference site.</p></div>
+
+<header class="hero" id="top">
+<div class="top">
+<div>
+<h1 data-i="h1">The world is talking about water in Abu Dhabi</h1>
+<p data-i="hp">The 2026 UN Water Conference brings countries together in the UAE to speed up clean water and sanitation for everyone. Learn what it is, how a desert country keeps its taps running, and play to test what you know.</p>
+<div class="btns"><a class="cta" href="#play" data-i="b1">Play the games</a><a class="cta alt" href="#summit" data-i="b2">About the summit</a></div>
+</div>
+<div class="live" aria-live="polite">
+<div class="st"><span class="dot"></span><span id="status">2026 UN Water Conference</span></div>
+<div class="figs">
+<div data-i="f1"><strong>8–10 Dec</strong>2026, ADNEC Abu Dhabi</div>
+<div data-i="f2"><strong>2 hosts</strong>UAE and Senegal</div>
+<div data-i="f3"><strong>$43.2B</strong>water financing announced at opening</div>
+<div data-i="f4"><strong>SDG 6</strong>water and sanitation for all</div>
+</div>
+</div>
+</div>
+<svg class="scene" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Desert dunes, a city skyline, a desalination plant and the sea, under a large water drop">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#062a4a"/><stop offset="1" stop-color="#2d6fa6"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a7cc7"/><stop offset="1" stop-color="#063a6b"/></linearGradient>
+<linearGradient id="drop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd4ff"/><stop offset="1" stop-color="#1f7bd0"/></linearGradient>
+<linearGradient id="dune" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dfae"/><stop offset="1" stop-color="#d9b36c"/></linearGradient>
+</defs>
+<rect width="1200" height="400" fill="url(#sky)"/>
+<circle cx="980" cy="110" r="46" fill="#ffd27a" opacity=".9"/>
+<g fill="#0f4677" opacity=".85">
+<rect x="430" y="150" width="34" height="150"/><rect x="470" y="120" width="26" height="180"/><path d="M505 300V110l14-20 14 20v190Z"/><rect x="545" y="170" width="40" height="130"/><rect x="592" y="140" width="22" height="160"/><path d="M622 300V160q20-40 40 0v140Z"/><rect x="670" y="185" width="30" height="115"/><rect x="706" y="130" width="18" height="170"/>
+</g>
+<g fill="#ffffff" opacity=".35"><rect x="476" y="140" width="4" height="4"/><rect x="486" y="160" width="4" height="4"/><rect x="552" y="190" width="4" height="4"/><rect x="566" y="210" width="4" height="4"/><rect x="598" y="170" width="4" height="4"/><rect x="712" y="150" width="4" height="4"/></g>
+<g transform="translate(800 230)">
+<rect x="0" y="20" width="150" height="50" fill="#d6e4f0"/><rect x="0" y="20" width="150" height="8" fill="#ffffff"/>
+<rect x="20" y="-30" width="14" height="50" fill="#b9cddf"/><rect x="110" y="-10" width="14" height="30" fill="#b9cddf"/>
+<g fill="#7fa6c8"><rect x="14" y="40" width="22" height="18" rx="2"/><rect x="46" y="40" width="22" height="18" rx="2"/><rect x="78" y="40" width="22" height="18" rx="2"/><rect x="110" y="40" width="22" height="18" rx="2"/></g>
+<path d="M150 55h60v8h-60z" fill="#9fb9cf"/>
+</g>
+<path d="M0 300q150-40 300-6t300-4q150-30 300 4t300-10V400H0Z" fill="url(#sea)"/>
+<g class="wv" fill="none" stroke="#9fd4ff" stroke-width="3" opacity=".6">
+<path d="M0 320q25-10 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0"/>
+<path d="M0 350q25-10 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0" opacity=".6"/>
+</g>
+<path d="M0 260q120-60 260-20t200 70q-40 40-120 50H0Z" fill="url(#dune)"/>
+<path d="M0 300q90-30 190 0t150 60H0Z" fill="#e8c789"/>
+<g transform="translate(120 205)"><rect x="-3" y="0" width="6" height="60" fill="#8a6a3a"/><g fill="#3f8f4f"><path d="M0 0q-30-10-46 8q20-6 46-8Z"/><path d="M0 0q30-10 46 8q-20-6-46-8Z"/><path d="M0 0q-20-22-40-20q22 4 40 20Z"/><path d="M0 0q20-22 40-20q-22 4-40 20Z"/></g></g>
+<path d="M1200 280q-120-30-220 10t-140 90H1200Z" fill="#e3bf7e"/>
+<g transform="translate(300 40)">
+<path d="M60 0C40 40 0 80 0 120a60 60 0 0 0 120 0C120 80 80 40 60 0Z" fill="url(#drop)" stroke="#d8efff" stroke-width="3"/>
+<path d="M30 110a30 30 0 0 0 22 34" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+</g>
+</svg>
+</header>
+
+<section class="band" id="summit"><div class="wrap">
+<h2 data-i="s_h">The 2026 UN Water Conference</h2>
+<p class="lead" data-i="s_l">Governments, scientists, businesses and young people meet to agree how to get clean water and toilets to everyone by 2030, the deadline for Sustainable Development Goal 6.</p>
+<div class="grid3" style="margin-top:22px">
+<div class="card" data-i="c1"><div class="k">8–10 Dec 2026</div><p>At the Abu Dhabi National Exhibition Centre (ADNEC). It was first set for 2–4 December; the UN General Assembly moved it in May 2026.</p></div>
+<div class="card" data-i="c2"><div class="k">UAE + Senegal</div><p>Co-hosts: one desert country on the Gulf and one in West Africa. Sheikh Khaled bin Mohamed bin Zayed holds the UAE's presidency of the conference.</p></div>
+<div class="card" data-i="c3"><div class="k">US$43.2 billion</div><p>Water financing the UAE says was secured as the conference opened, for projects that bring water and sanitation to people.</p></div>
+<div class="card" data-i="c4"><div class="k">No treaty</div><p>Instead of a negotiated declaration, the conference Presidents publish a summary of what was discussed and promised.</p></div>
+<div class="card" data-i="c5"><div class="k">Themed dialogues</div><p>Each day has sessions on topics such as working together across borders and investing in water.</p></div>
+<div class="card" data-i="c6"><div class="k">"Water is life"</div><p>The opening day heard from UN Secretary-General António Guterres and Senegalese singer Youssou N'Dour.</p></div>
+</div>
+<h3 style="margin-top:36px" data-i="s_h3">Only the third UN conference of its kind</h3>
+<p class="lead" data-i="s_l2">The world waited 46 years between the first and second. The UN's Water Action Decade runs 2018–2028.</p>
+<div class="tl" id="tl" aria-label="Timeline of UN water conferences, 1977 to 2026"></div>
+</div></section>
+
+<section class="band sand" id="uae"><div class="wrap">
+<h2 data-i="u_h">How a desert country keeps its taps running</h2>
+<p class="lead" data-i="u_l">The UAE gets very little rain, often under 100 mm a year, and has no permanent rivers. Yet homes have water every day. Here is how.</p>
+<div class="grid2" style="margin-top:20px">
+<div>
+<h3 data-i="u_h3a">Where the UAE's water comes from</h3>
+<div class="bar" role="img" aria-label="About 44% groundwater, 42% desalinated seawater, 14% treated wastewater">
+<span style="width:44%;background:#8a6a3a">44%</span><span style="width:42%;background:#0b5aa0">42%</span><span style="width:14%;background:#00843d">14%</span>
+</div>
+<div class="legend"><span data-i="lg1"><i style="background:#8a6a3a"></i>Groundwater, mostly for farms</span><span data-i="lg2"><i style="background:#0b5aa0"></i>Desalinated seawater, most drinking water</span><span data-i="lg3"><i style="background:#00843d"></i>Treated wastewater, for parks and cooling</span></div>
+<p class="small" style="color:#5c4520;margin-top:8px" data-i="u_note">About, from UAE Ministry of Energy and Infrastructure figures. Groundwater is being used faster than rain refills it.</p>
+<h3 style="margin-top:24px" data-i="u_h3b">From the Gulf to your glass</h3>
+<div class="route">
+<div data-i="r1"><b>1. The sea</b>Salty Gulf water is pumped in.</div>
+<div data-i="r2"><b>2. Filters</b>Sand and fine screens remove dirt.</div>
+<div data-i="r3"><b>3. Membranes</b>Reverse osmosis pushes water through, leaving salt behind.</div>
+<div data-i="r4"><b>4. Minerals</b>A little is added back so it is healthy to drink.</div>
+<div data-i="r5"><b>5. Your tap</b>Stored in tanks and piped to homes.</div>
+</div>
+<p data-i="u_p">The UAE is one of the world's biggest users of desalination. The Taweelah plant near Abu Dhabi is among the largest reverse-osmosis plants anywhere. Desalination uses a lot of energy, so every litre saved also saves power.</p>
+</div>
+<div>
+<h3 data-i="u_h3c">UAE Water Security Strategy 2036</h3>
+<ul class="goals">
+<li data-i="g1"><strong>−21%</strong><span>Cut total demand for water.</span></li>
+<li data-i="g2"><strong>95%</strong><span>Reuse of treated wastewater.</span></li>
+<li data-i="g3"><strong>$110</strong><span>Economic value made per cubic metre of water.</span></li>
+<li data-i="g4"><strong>2 days</strong><span>Of water storage held ready for emergencies.</span></li>
+</ul>
+<div class="grid2" style="margin-top:22px;gap:14px">
+<div class="card" data-i="u1"><h3>Aflaj</h3><p>Ancient channels in Al Ain carry groundwater by gravity to palm groves. They are part of a UNESCO World Heritage Site.</p></div>
+<div class="card" data-i="u2"><h3>Cloud seeding</h3><p>The National Center of Meteorology flies missions that help clouds drop more rain.</p></div>
+<div class="card" data-i="u3"><h3>Mohamed bin Zayed Water Initiative</h3><p>Launched in 2024 to fund new technology against water scarcity, including a US$119 million XPRIZE.</p></div>
+<div class="card" data-i="u4"><h3>High use at home</h3><p>People in the UAE use more water per person than most countries, so small habits matter.</p></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="world"><div class="wrap">
+<h2 data-i="w_h">Why the world needs this summit</h2>
+<div class="grid2">
+<div>
+<p class="lead" data-i="w_l">If all the water on Earth were 100 drops, only about 2.5 would be fresh, and most of that is locked in ice and deep underground.</p>
+<div class="drops" id="drops" role="img" aria-label="100 drops, 2.5 of them fresh water"></div>
+<div class="legend"><span data-i="wl1"><i style="background:var(--sea)"></i>Fresh water</span><span data-i="wl2"><i style="background:#9cc3e4"></i>Salt water</span></div>
+</div>
+<div class="grid2" style="gap:14px">
+<div class="card" data-i="w1"><div class="k">2.2 billion</div><p>People without safely managed drinking water at home.</p></div>
+<div class="card" data-i="w2"><div class="k">3.5 billion</div><p>People without safely managed toilets and sanitation.</p></div>
+<div class="card" data-i="w3"><div class="k">About 70%</div><p>Of fresh water taken from nature goes to farming.</p></div>
+<div class="card" data-i="w4"><div class="k">2030</div><p>Target year for clean water and sanitation for all. The world is off track.</p></div>
+</div>
+</div>
+<p class="small" style="margin-top:14px" data-i="w_src">Figures from WHO/UNICEF Joint Monitoring Programme and UN-Water, rounded.</p>
+</div></section>
+
+<section class="band play" id="play"><div class="wrap">
+<h2 data-i="p_h">Play for water</h2>
+<p class="lead" data-i="p_l">Four short games. Each takes about a minute.</p>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-t="g1" data-i="t1">Drop catcher</button>
+<button role="tab" aria-selected="false" data-t="g2" data-i="t2">Water quiz</button>
+<button role="tab" aria-selected="false" data-t="g3" data-i="t3">More or less?</button>
+<button role="tab" aria-selected="false" data-t="g4" data-i="t4">My water day</button>
+</div>
+
+<div class="game" id="g1">
+<div class="hud"><span><span data-i="hsc">Score</span> <b id="sc">0</b></span><span><span data-i="hlv">Lives</span> <b id="lv">3</b></span><span><span data-i="htm">Time</span> <b id="tm">40</b></span><span><span data-i="hbs">Best</span> <b id="bs">0</b></span></div>
+<div class="cv" id="cvw"><canvas id="cv"></canvas>
+<div class="ov" id="ov"><h3 id="ovt">Catch the clean water</h3><p id="ovp" style="margin:0 auto">Move the jar with your mouse, finger or arrow keys. Catch blue drops. Dodge oil, plastic and salt.</p><div><button class="cta" id="go">Start</button></div></div>
+<div class="toast" id="toast"></div></div>
+</div>
+
+<div class="game" id="g2" hidden>
+<div class="prog"><i id="qp"></i></div>
+<div class="hud"><span><span data-i="hq">Question</span> <b id="qn">1</b> <span data-i="hof">of</span> <b id="qt">10</b></span><span><span data-i="hqc">Correct</span> <b id="qc">0</b></span></div>
+<div class="q" id="qq"></div>
+<div class="opts" id="qo"></div>
+<p class="why" id="qw"></p>
+<button class="cta" id="qnext" hidden>Next</button>
+</div>
+
+<div class="game" id="g3" hidden>
+<div class="hud"><span><span data-i="hst">Streak</span> <b id="hs">0</b></span><span><span data-i="hbe">Best</span> <b id="hb">0</b></span></div>
+<p style="color:#cfe2f3" data-i="g3p">Hidden water: how much water goes into making things. Does the second one use more or less than the first?</p>
+<div class="hl">
+<div class="item"><span class="nm" id="ha"></span><span class="lt" id="hal"></span></div>
+<div class="vs" data-i="vs">vs</div>
+<div class="item"><span class="nm" id="hbn"></span><span class="lt" id="hbl">?</span>
+<div class="btns" id="hbt" style="margin-top:6px"><button class="cta" data-g="1" data-i="more">More</button><button class="cta alt" data-g="0" data-i="less">Less</button></div></div>
+</div>
+<p class="why" id="hw"></p>
+<p class="small" style="color:#9fb7cc" data-i="g3n">Global averages, about, from the Water Footprint Network.</p>
+</div>
+
+<div class="game" id="g4" hidden>
+<div class="calc">
+<div id="sliders"></div>
+<div>
+<div class="big"><span id="tot">0</span> <span id="totu">L</span></div>
+<p style="color:#cfe2f3" data-i="g4a">a day at home, about</p>
+<div class="tank"><div class="w" id="tw"></div><div class="ln" id="tl1">100 L</div><div class="ln" id="tl2">50 L</div></div>
+<p class="why" id="tip"></p>
+</div>
+</div>
+<p class="small" style="color:#9fb7cc" data-i="g4n">Typical flows: shower about 10 L a minute, open tap about 6 L a minute, toilet about 6 L a flush. The UN says 50–100 L a person a day covers basic needs.</p>
+</div>
+</div></section>
+
+<section class="band" id="pledge"><div class="wrap">
+<h2 data-i="pl_h">Make your water pledge</h2>
+<p class="lead" data-i="pl_l">Pick what you will do this week. Your choices stay on this device.</p>
+<div class="pl" id="pl"></div>
+<div class="card" style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center">
+<div><div class="k" id="saved">0 L</div><p data-i="pl_s">you could save in a week</p></div>
+<button class="cta" id="copy" data-i="copy">Copy my pledge</button><span id="cmsg" class="small" aria-live="polite"></span>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap grid3">
+<div><h3 data-i="n0">Every Drop Counts</h3><p data-i="f_p">An independent awareness app by HMQ Development about water, the UAE and the 2026 UN Water Conference.</p></div>
+<div><h3 data-i="f_h2">Official sources</h3><ul>
+<li><a href="https://www.unwaterconferenceuae.com/en" data-i="fl1">UAE conference site</a></li>
+<li><a href="https://sdgs.un.org/conferences/water2026" data-i="fl2">UN: Water Conference 2026</a></li>
+<li><a href="https://news.un.org/en/story/2026/12/1168952" data-i="fl3">UN News: opening day</a></li>
+<li><a href="https://www.unwater.org/news/2026-un-water-conference-programme-now-available" data-i="fl4">UN-Water: programme</a></li>
+</ul></div>
+<div><h3 data-i="f_h3">Learn more</h3><ul>
+<li><a href="https://www.unwater.org/water-facts" data-i="fm1">UN-Water facts</a></li>
+<li><a href="https://washdata.org/" data-i="fm2">WHO/UNICEF water data</a></li>
+<li><a href="https://www.waterfootprint.org/" data-i="fm3">Water Footprint Network</a></li>
+</ul><p class="small" style="margin-top:12px" data-i="fdate">Information as of 9 December 2026.</p></div>
+</div>
+<div class="fdisc" role="note"><p data-i="dis"><b>Independent app.</b> Every Drop Counts is made by HMQ Development, a private company. We are not the UAE government or the United Nations, we do not speak for them, and this is not an official conference site.</p></div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem('ed_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ed_'+k,JSON.stringify(v))}catch(e){}}};
+
+// ---------- Static translations (English lives in the HTML)
+const I={ar:{
+n0:`كل قطرة مهمة`,n1:`القمة`,n2:`الإمارات والمياه`,n3:`العالم`,n4:`العب`,n5:`تعهّد`,
+dis:`<b>تطبيق مستقل.</b> «كل قطرة مهمة» من إعداد HMQ Development، وهي شركة خاصة. نحن لسنا حكومة دولة الإمارات ولا الأمم المتحدة، ولا نتحدث باسمهما، وهذا ليس موقعاً رسمياً للمؤتمر.`,
+h1:`العالم يتحدث عن المياه في أبوظبي`,
+hp:`يجمع مؤتمر الأمم المتحدة للمياه 2026 الدول في الإمارات لتسريع توفير المياه النظيفة والصرف الصحي للجميع. تعرّف على المؤتمر، وكيف تحافظ دولة صحراوية على تدفق المياه في صنابيرها، والعب لتختبر معلوماتك.`,
+b1:`العب الألعاب`,b2:`عن القمة`,
+f1:`<strong>8–10 ديسمبر</strong>2026، أدنيك أبوظبي`,f2:`<strong>دولتان مضيفتان</strong>الإمارات والسنغال`,f3:`<strong>43.2 مليار $</strong>تمويل للمياه أُعلن في الافتتاح`,f4:`<strong>الهدف 6</strong>المياه والصرف الصحي للجميع`,
+s_h:`مؤتمر الأمم المتحدة للمياه 2026`,
+s_l:`تجتمع الحكومات والعلماء والشركات والشباب للاتفاق على كيفية إيصال المياه النظيفة ومرافق الصرف الصحي إلى الجميع بحلول 2030، وهو الموعد النهائي للهدف السادس من أهداف التنمية المستدامة.`,
+c1:`<div class="k">8–10 ديسمبر 2026</div><p>في مركز أبوظبي الوطني للمعارض (أدنيك). كان موعده الأول 2–4 ديسمبر، ثم عدّلته الجمعية العامة للأمم المتحدة في مايو 2026.</p>`,
+c2:`<div class="k">الإمارات + السنغال</div><p>دولتان مضيفتان: دولة صحراوية على الخليج وأخرى في غرب أفريقيا. يتولى سمو الشيخ خالد بن محمد بن زايد رئاسة الإمارات للمؤتمر.</p>`,
+c3:`<div class="k">43.2 مليار دولار</div><p>تمويل للمياه تقول الإمارات إنه تم تأمينه مع افتتاح المؤتمر، لمشاريع توصل المياه والصرف الصحي إلى الناس.</p>`,
+c4:`<div class="k">لا معاهدة</div><p>بدلاً من إعلان يتم التفاوض عليه، ينشر رؤساء المؤتمر ملخصاً لما نوقش وما تم التعهد به.</p>`,
+c5:`<div class="k">حوارات حسب المحاور</div><p>لكل يوم جلسات حول مواضيع مثل التعاون عبر الحدود والاستثمار في المياه.</p>`,
+c6:`<div class="k">«الماء هو الحياة»</div><p>استمع يوم الافتتاح إلى الأمين العام للأمم المتحدة أنطونيو غوتيريش والفنان السنغالي يوسو ندور.</p>`,
+s_h3:`ثالث مؤتمر من نوعه في الأمم المتحدة`,
+s_l2:`انتظر العالم 46 عاماً بين المؤتمر الأول والثاني. ويمتد عقد الأمم المتحدة للعمل من أجل المياه من 2018 إلى 2028.`,
+u_h:`كيف تحافظ دولة صحراوية على تدفق المياه في صنابيرها`,
+u_l:`تتلقى الإمارات القليل جداً من الأمطار، غالباً أقل من 100 ملم في السنة، ولا توجد فيها أنهار دائمة. ومع ذلك تصل المياه إلى المنازل كل يوم. إليك كيف.`,
+u_h3a:`من أين تأتي مياه الإمارات`,
+lg1:`<i style="background:#8a6a3a"></i>المياه الجوفية، معظمها للمزارع`,lg2:`<i style="background:#0b5aa0"></i>مياه البحر المحلاة، معظم مياه الشرب`,lg3:`<i style="background:#00843d"></i>مياه الصرف المعالجة، للحدائق والتبريد`,
+u_note:`أرقام تقريبية من وزارة الطاقة والبنية التحتية. تُستهلك المياه الجوفية أسرع مما تعوّضه الأمطار.`,
+u_h3b:`من الخليج إلى كوبك`,
+r1:`<b>1. البحر</b>تُضخ مياه الخليج المالحة.`,r2:`<b>2. المرشحات</b>يزيل الرمل والشاشات الدقيقة الشوائب.`,r3:`<b>3. الأغشية</b>يدفع التناضح العكسي الماء عبرها ويترك الملح خلفه.`,r4:`<b>4. المعادن</b>تُضاف كمية قليلة منها ليكون الماء صحياً للشرب.`,r5:`<b>5. صنبورك</b>يُخزَّن في خزانات ويُضخ إلى المنازل.`,
+u_p:`الإمارات من أكبر مستخدمي تحلية المياه في العالم، وتُعد محطة الطويلة قرب أبوظبي من أكبر محطات التناضح العكسي في العالم. تستهلك التحلية طاقة كبيرة، لذا فإن كل لتر توفّره يوفّر الكهرباء أيضاً.`,
+u_h3c:`استراتيجية الأمن المائي لدولة الإمارات 2036`,
+g1:`<strong>−21%</strong><span>خفض إجمالي الطلب على المياه.</span>`,g2:`<strong>95%</strong><span>إعادة استخدام مياه الصرف المعالجة.</span>`,g3:`<strong>110 $</strong><span>القيمة الاقتصادية لكل متر مكعب من المياه.</span>`,g4:`<strong>يومان</strong><span>مخزون مائي جاهز لحالات الطوارئ.</span>`,
+u1:`<h3>الأفلاج</h3><p>قنوات قديمة في العين تنقل المياه الجوفية بالجاذبية إلى بساتين النخيل، وهي جزء من موقع للتراث العالمي لليونسكو.</p>`,
+u2:`<h3>الاستمطار</h3><p>ينفّذ المركز الوطني للأرصاد طلعات جوية تساعد السحب على إسقاط مزيد من الأمطار.</p>`,
+u3:`<h3>مبادرة محمد بن زايد للماء</h3><p>أُطلقت في 2024 لتمويل تقنيات جديدة لمواجهة ندرة المياه، ومنها جائزة XPRIZE بقيمة 119 مليون دولار.</p>`,
+u4:`<h3>استهلاك مرتفع في المنازل</h3><p>يستهلك سكان الإمارات مياهاً للفرد أكثر من معظم الدول، لذا فإن العادات الصغيرة مهمة.</p>`,
+w_h:`لماذا يحتاج العالم إلى هذه القمة`,
+w_l:`لو كانت كل مياه الأرض 100 قطرة، لكانت نحو 2.5 قطرة فقط عذبة، ومعظمها متجمد في الجليد أو في أعماق الأرض.`,
+wl1:`<i style="background:var(--sea)"></i>مياه عذبة`,wl2:`<i style="background:#9cc3e4"></i>مياه مالحة`,
+w1:`<div class="k">2.2 مليار</div><p>شخص لا يحصلون على مياه شرب مُدارة بأمان في منازلهم.</p>`,
+w2:`<div class="k">3.5 مليار</div><p>شخص لا يحصلون على مرافق صرف صحي مُدارة بأمان.</p>`,
+w3:`<div class="k">نحو 70%</div><p>من المياه العذبة المأخوذة من الطبيعة تذهب إلى الزراعة.</p>`,
+w4:`<div class="k">2030</div><p>العام المستهدف لتوفير المياه النظيفة والصرف الصحي للجميع، والعالم ليس على المسار الصحيح.</p>`,
+w_src:`أرقام مقرّبة من برنامج الرصد المشترك لمنظمة الصحة العالمية واليونيسف ومن هيئة الأمم المتحدة للمياه.`,
+p_h:`العب من أجل المياه`,p_l:`أربع ألعاب قصيرة، تستغرق كل منها دقيقة تقريباً.`,
+t1:`التقط القطرات`,t2:`اختبار المياه`,t3:`أكثر أم أقل؟`,t4:`يومي مع المياه`,
+hsc:`النقاط`,hlv:`المحاولات`,htm:`الوقت`,hbs:`الأفضل`,hq:`السؤال`,hof:`من`,hqc:`الإجابات الصحيحة`,hst:`السلسلة`,hbe:`الأفضل`,
+g3p:`المياه الخفية: كمية المياه اللازمة لصنع الأشياء. هل يستهلك العنصر الثاني مياهاً أكثر أم أقل من الأول؟`,
+vs:`مقابل`,more:`أكثر`,less:`أقل`,
+g3n:`متوسطات عالمية تقريبية من شبكة البصمة المائية.`,
+g4a:`يومياً في المنزل، تقريباً`,
+g4n:`معدلات نموذجية: الدش نحو 10 لترات في الدقيقة، الصنبور المفتوح نحو 6 لترات في الدقيقة، السيفون نحو 6 لترات في كل مرة. تقول الأمم المتحدة إن 50–100 لتر للشخص يومياً تكفي الاحتياجات الأساسية.`,
+pl_h:`قدّم تعهدك للمياه`,pl_l:`اختر ما ستفعله هذا الأسبوع. تبقى اختياراتك على هذا الجهاز.`,pl_s:`يمكنك توفيرها في أسبوع`,copy:`انسخ تعهدي`,
+f_p:`تطبيق توعوي مستقل عن المياه والإمارات ومؤتمر الأمم المتحدة للمياه 2026.`,
+f_h2:`المصادر الرسمية`,f_h3:`اعرف المزيد`,
+fl1:`موقع المؤتمر في الإمارات`,fl2:`الأمم المتحدة: مؤتمر المياه 2026`,fl3:`أخبار الأمم المتحدة: يوم الافتتاح`,fl4:`هيئة الأمم المتحدة للمياه: البرنامج`,
+fm1:`حقائق هيئة الأمم المتحدة للمياه`,fm2:`بيانات المياه من الصحة العالمية واليونيسف`,fm3:`شبكة البصمة المائية`,
+fdate:`المعلومات محدّثة حتى 9 ديسمبر 2026.`
+},fr:{
+n0:`Chaque goutte compte`,n1:`Le sommet`,n2:`Émirats et eau`,n3:`Le monde`,n4:`Jouer`,n5:`S’engager`,
+dis:`<b>Application indépendante.</b> Chaque goutte compte est réalisée par HMQ Development, une entreprise privée. Nous ne sommes ni le gouvernement des Émirats arabes unis ni les Nations Unies, nous ne parlons pas en leur nom, et ce n’est pas un site officiel de la conférence.`,
+h1:`Le monde parle d’eau à Abou Dhabi`,
+hp:`La Conférence des Nations Unies sur l’eau 2026 réunit les pays aux Émirats arabes unis pour accélérer l’accès à l’eau potable et à l’assainissement pour tous. Découvrez la conférence, comment un pays désertique garde ses robinets ouverts, et jouez pour tester vos connaissances.`,
+b1:`Jouer aux jeux`,b2:`À propos du sommet`,
+f1:`<strong>8–10 déc.</strong>2026, ADNEC Abou Dhabi`,f2:`<strong>2 hôtes</strong>Émirats et Sénégal`,f3:`<strong>43,2 Md$</strong>de financement pour l’eau annoncé à l’ouverture`,f4:`<strong>ODD 6</strong>eau et assainissement pour tous`,
+s_h:`La Conférence des Nations Unies sur l’eau 2026`,
+s_l:`Gouvernements, scientifiques, entreprises et jeunes se réunissent pour décider comment apporter l’eau potable et des toilettes à tous d’ici 2030, l’échéance de l’objectif de développement durable 6.`,
+c1:`<div class="k">8–10 déc. 2026</div><p>Au centre national des expositions d’Abou Dhabi (ADNEC). Prévue d’abord du 2 au 4 décembre, l’Assemblée générale de l’ONU a modifié les dates en mai 2026.</p>`,
+c2:`<div class="k">Émirats + Sénégal</div><p>Deux coorganisateurs : un pays désertique du Golfe et un pays d’Afrique de l’Ouest. Cheikh Khaled bin Mohamed bin Zayed assure la présidence émirienne de la conférence.</p>`,
+c3:`<div class="k">43,2 milliards $</div><p>Le financement pour l’eau que les Émirats disent avoir obtenu à l’ouverture, pour des projets d’eau et d’assainissement.</p>`,
+c4:`<div class="k">Pas de traité</div><p>Au lieu d’une déclaration négociée, les présidents de la conférence publient un résumé des échanges et des engagements.</p>`,
+c5:`<div class="k">Dialogues thématiques</div><p>Chaque jour propose des sessions sur des thèmes comme la coopération au-delà des frontières et l’investissement dans l’eau.</p>`,
+c6:`<div class="k">« L’eau, c’est la vie »</div><p>La journée d’ouverture a entendu le Secrétaire général de l’ONU António Guterres et le chanteur sénégalais Youssou N’Dour.</p>`,
+s_h3:`Seulement la troisième conférence de ce type à l’ONU`,
+s_l2:`Le monde a attendu 46 ans entre la première et la deuxième. La Décennie d’action de l’ONU pour l’eau couvre 2018–2028.`,
+u_h:`Comment un pays désertique garde ses robinets ouverts`,
+u_l:`Les Émirats reçoivent très peu de pluie, souvent moins de 100 mm par an, et n’ont aucune rivière permanente. Pourtant, l’eau arrive chaque jour dans les foyers. Voici comment.`,
+u_h3a:`D’où vient l’eau des Émirats`,
+lg1:`<i style="background:#8a6a3a"></i>Eaux souterraines, surtout pour l’agriculture`,lg2:`<i style="background:#0b5aa0"></i>Eau de mer dessalée, l’essentiel de l’eau potable`,lg3:`<i style="background:#00843d"></i>Eaux usées traitées, pour les parcs et le refroidissement`,
+u_note:`Valeurs approximatives, d’après le ministère de l’Énergie et des Infrastructures. Les nappes sont utilisées plus vite que la pluie ne les remplit.`,
+u_h3b:`Du Golfe à votre verre`,
+r1:`<b>1. La mer</b>L’eau salée du Golfe est pompée.`,r2:`<b>2. Filtres</b>Sable et tamis fins retirent les impuretés.`,r3:`<b>3. Membranes</b>L’osmose inverse fait passer l’eau et laisse le sel derrière.`,r4:`<b>4. Minéraux</b>On en rajoute un peu pour une eau saine à boire.`,r5:`<b>5. Votre robinet</b>Stockée dans des réservoirs puis acheminée vers les foyers.`,
+u_p:`Les Émirats sont parmi les plus grands utilisateurs de dessalement au monde. L’usine de Taweelah, près d’Abou Dhabi, est l’une des plus grandes usines d’osmose inverse. Le dessalement consomme beaucoup d’énergie : chaque litre économisé économise aussi de l’électricité.`,
+u_h3c:`Stratégie de sécurité hydrique des Émirats 2036`,
+g1:`<strong>−21 %</strong><span>Réduire la demande totale en eau.</span>`,g2:`<strong>95 %</strong><span>Réutilisation des eaux usées traitées.</span>`,g3:`<strong>110 $</strong><span>Valeur économique produite par mètre cube d’eau.</span>`,g4:`<strong>2 jours</strong><span>De réserves d’eau prêtes en cas d’urgence.</span>`,
+u1:`<h3>Aflaj</h3><p>D’anciens canaux à Al Ain amènent l’eau souterraine par gravité jusqu’aux palmeraies. Ils font partie d’un site du patrimoine mondial de l’UNESCO.</p>`,
+u2:`<h3>Ensemencement des nuages</h3><p>Le Centre national de météorologie mène des vols qui aident les nuages à donner plus de pluie.</p>`,
+u3:`<h3>Initiative Mohamed bin Zayed pour l’eau</h3><p>Lancée en 2024 pour financer de nouvelles technologies contre la pénurie d’eau, dont un XPRIZE de 119 millions de dollars.</p>`,
+u4:`<h3>Forte consommation à la maison</h3><p>Aux Émirats, on consomme plus d’eau par personne que dans la plupart des pays : les petits gestes comptent.</p>`,
+w_h:`Pourquoi le monde a besoin de ce sommet`,
+w_l:`Si toute l’eau de la Terre tenait en 100 gouttes, environ 2,5 seulement seraient douces, et la plupart sont prises dans la glace ou en profondeur.`,
+wl1:`<i style="background:var(--sea)"></i>Eau douce`,wl2:`<i style="background:#9cc3e4"></i>Eau salée`,
+w1:`<div class="k">2,2 milliards</div><p>de personnes sans eau potable gérée en toute sécurité à domicile.</p>`,
+w2:`<div class="k">3,5 milliards</div><p>de personnes sans toilettes ni assainissement gérés en toute sécurité.</p>`,
+w3:`<div class="k">Environ 70 %</div><p>de l’eau douce prélevée dans la nature va à l’agriculture.</p>`,
+w4:`<div class="k">2030</div><p>Année cible pour l’eau et l’assainissement pour tous. Le monde n’est pas sur la bonne voie.</p>`,
+w_src:`Chiffres arrondis du Programme commun OMS/UNICEF de suivi et d’ONU-Eau.`,
+p_h:`Jouer pour l’eau`,p_l:`Quatre petits jeux, environ une minute chacun.`,
+t1:`Attrape-gouttes`,t2:`Quiz de l’eau`,t3:`Plus ou moins ?`,t4:`Ma journée d’eau`,
+hsc:`Score`,hlv:`Vies`,htm:`Temps`,hbs:`Record`,hq:`Question`,hof:`sur`,hqc:`Bonnes réponses`,hst:`Série`,hbe:`Record`,
+g3p:`Eau cachée : la quantité d’eau nécessaire pour fabriquer les choses. Le second en utilise-t-il plus ou moins que le premier ?`,
+vs:`contre`,more:`Plus`,less:`Moins`,
+g3n:`Moyennes mondiales approximatives, Water Footprint Network.`,
+g4a:`par jour à la maison, environ`,
+g4n:`Débits typiques : douche environ 10 L par minute, robinet ouvert environ 6 L par minute, chasse d’eau environ 6 L. Selon l’ONU, 50 à 100 L par personne et par jour couvrent les besoins de base.`,
+pl_h:`Prenez votre engagement pour l’eau`,pl_l:`Choisissez ce que vous ferez cette semaine. Vos choix restent sur cet appareil.`,pl_s:`que vous pourriez économiser en une semaine`,copy:`Copier mon engagement`,
+f_p:`Une application de sensibilisation indépendante sur l’eau, les Émirats et la Conférence des Nations Unies sur l’eau 2026.`,
+f_h2:`Sources officielles`,f_h3:`En savoir plus`,
+fl1:`Site émirien de la conférence`,fl2:`ONU : Conférence sur l’eau 2026`,fl3:`ONU Info : journée d’ouverture`,fl4:`ONU-Eau : programme`,
+fm1:`Faits d’ONU-Eau`,fm2:`Données OMS/UNICEF sur l’eau`,fm3:`Water Footprint Network`,
+fdate:`Informations à jour au 9 décembre 2026.`
+}};
+
+// ---------- Dynamic text per language
+const L={
+en:{before:n=>`Starts in ${n} day${n===1?'':'s'}`,live:d=>`Live now: day ${d} of 3`,after:`Held 8–10 December 2026`,cities:['Mar del Plata','New York','Abu Dhabi'],u:'L',
+facts:[`Desalination gives the UAE most of its drinking water.`,`A dripping tap can waste over 15 L a day.`,`Turning off the tap while brushing saves about 6 L a minute.`,`Only about 2.5% of Earth's water is fresh.`,`2.2 billion people lack safe drinking water at home.`,`The aflaj channels of Al Ain are thousands of years old.`],
+oil:`Oil pollutes water for everyone.`,plastic:`Plastic ends up in the sea.`,salt:`Too salty to drink without desalination.`,
+ovT:`Catch the clean water`,ovP:`Move the jar with your mouse, finger or arrow keys. Catch blue drops. Dodge oil, plastic and salt.`,start:`Start`,again:`Play again`,best:n=>`New best: ${n} drops!`,caught:n=>`You caught ${n} drops`,jar:l=>`That jar holds ${l} L in game terms. Every real drop saved means less seawater to desalinate.`,
+ok:`Correct. `,no:`Not quite. `,next:`Next`,result:`See result`,final:(c,t)=>`You scored ${c} out of ${t}. `+(c>=8?`Water expert!`:c>=5?`Good wave of knowledge.`:`Every drop of learning counts.`),share:`Share what you learned with a friend.`,
+Q:[['Where is the 2026 UN Water Conference held?',['Dubai Expo City','ADNEC, Abu Dhabi','New York','Dakar'],1,'It runs 8–10 December 2026 at the Abu Dhabi National Exhibition Centre.'],
+['Which country co-hosts the conference with the UAE?',['Egypt','Saudi Arabia','Senegal','Kenya'],2,'Senegal and the UAE co-host, linking West Africa and the Gulf.'],
+['Which UN goal is about clean water and sanitation?',['SDG 2','SDG 6','SDG 13','SDG 14'],1,'Sustainable Development Goal 6 aims for water and sanitation for all by 2030.'],
+[`How much of Earth's water is fresh?`,['About 2.5%','About 10%','About 25%','About half'],0,'About 2.5%, and most of that is frozen or deep underground.'],
+[`Where does most of the UAE's drinking water come from?`,['Rivers','Rainwater tanks','Desalinated seawater','Imported bottles'],2,'Plants along the coast turn Gulf seawater into drinking water.'],
+['What are the ancient water channels of Al Ain called?',['Qanats','Aflaj','Wadis','Barajeel'],1,'Aflaj (singular falaj) carry groundwater by gravity and are part of a UNESCO World Heritage Site.'],
+['What uses the most fresh water worldwide?',['Homes','Factories','Farming','Swimming pools'],2,'About 70% of water taken from nature goes to agriculture.'],
+['About how many people lack safe drinking water at home?',['22 million','220 million','2.2 billion','6 billion'],2,'About 2.2 billion people, more than one in four.'],
+['When was the UN water conference before 2023?',['1977','1992','2000','2015'],0,'Mar del Plata, Argentina, 1977. Then the world waited 46 years.'],
+['What share of treated wastewater does the UAE aim to reuse by 2036?',['25%','50%','75%','95%'],3,'The UAE Water Security Strategy 2036 targets 95% reuse.'],
+['Which process pushes seawater through membranes to remove salt?',['Evaporation','Reverse osmosis','Chlorination','Cloud seeding'],1,'Reverse osmosis is the main method in new plants such as Taweelah.'],
+['What does cloud seeding try to do?',['Make clouds rain more','Clean seawater','Cool the sea','Stop sandstorms'],0,`The UAE's National Center of Meteorology uses it to boost rainfall.`]],
+F:['A cup of tea','A slice of bread','An apple','A cup of coffee','An egg','A glass of milk (250 ml)','A hamburger','A cotton T-shirt','1 kg of rice','A 100 g chocolate bar','1 kg of chicken','A pair of jeans','1 kg of beef','1 kg of dates','1 kg of tomatoes','A 10-minute shower'],
+right:(n,x)=>`Right! ${n} takes ${x}× more water.`,rightLess:n=>`Right! ${n} takes less water.`,wrong:s=>`Not this time. Your streak was ${s}. Starting again…`,
+S:['Shower minutes','Toilet flushes','Minutes brushing with tap on','Minutes washing dishes with tap running','Laundry loads a week','Glasses of water to drink'],
+within:`Nice: you are within the 50–100 L the UN counts for basic needs.`,biggest:(n,l)=>`Your biggest use is "${n}" at about ${l} L. `,
+tips:{sh:`Cutting 2 minutes saves about 20 L a day.`,ds:`Fill a bowl instead of running the tap.`,lw:`Wait for full loads.`,fl:`A dual-flush toilet uses less per flush.`,br:`Turn the tap off while you brush.`,dr:`Drinking water is the best use there is!`},
+P:['Turn off the tap while brushing my teeth','Take showers 2 minutes shorter','Report or fix a dripping tap','Only run full laundry and dishwasher loads','Keep a bottle in the fridge instead of running the tap cold','Tell three people about the UN Water Conference'],
+week:l=>`(about ${l} L a week)`,pHead:`My water pledge for the 2026 UN Water Conference in Abu Dhabi:`,pEnd:`Every drop counts.`,pNone:`Learn more about water`,copied:`Copied. Paste it anywhere to share.`,blocked:`Copy was blocked by your browser.`},
+ar:{before:n=>`يبدأ بعد ${n} يوم`,live:d=>`مباشر الآن: اليوم ${d} من 3`,after:`عُقد من 8 إلى 10 ديسمبر 2026`,cities:['مار ديل بلاتا','نيويورك','أبوظبي'],u:'لتر',
+facts:[`توفر التحلية معظم مياه الشرب في الإمارات.`,`قد يهدر صنبور يقطر أكثر من 15 لتراً يومياً.`,`إغلاق الصنبور أثناء تنظيف الأسنان يوفر نحو 6 لترات في الدقيقة.`,`نحو 2.5% فقط من مياه الأرض عذبة.`,`2.2 مليار شخص لا يحصلون على مياه شرب آمنة في منازلهم.`,`أفلاج العين عمرها آلاف السنين.`],
+oil:`النفط يلوث المياه للجميع.`,plastic:`البلاستيك ينتهي به المطاف في البحر.`,salt:`مالح جداً للشرب من دون تحلية.`,
+ovT:`التقط المياه النظيفة`,ovP:`حرّك الوعاء بالفأرة أو بإصبعك أو بالأسهم. التقط القطرات الزرقاء وتجنّب النفط والبلاستيك والملح.`,start:`ابدأ`,again:`العب مجدداً`,best:n=>`رقم قياسي جديد: ${n} قطرة!`,caught:n=>`التقطت ${n} قطرة`,jar:l=>`في الوعاء ${l} لتر في اللعبة. كل قطرة حقيقية توفّرها تعني مياه بحر أقل تحتاج إلى تحلية.`,
+ok:`إجابة صحيحة. `,no:`ليس تماماً. `,next:`التالي`,result:`شاهد النتيجة`,final:(c,t)=>`نتيجتك ${c} من ${t}. `+(c>=8?`خبير مياه!`:c>=5?`موجة جيدة من المعرفة.`:`كل قطرة من المعرفة مهمة.`),share:`شارك ما تعلمته مع صديق.`,
+Q:[['أين يُعقد مؤتمر الأمم المتحدة للمياه 2026؟',['مدينة إكسبو دبي','أدنيك، أبوظبي','نيويورك','داكار'],1,'يُعقد من 8 إلى 10 ديسمبر 2026 في مركز أبوظبي الوطني للمعارض (أدنيك).'],
+['ما الدولة التي تستضيف المؤتمر مع الإمارات؟',['مصر','السعودية','السنغال','كينيا'],2,'تستضيف السنغال والإمارات المؤتمر معاً، لتربطا غرب أفريقيا بالخليج.'],
+['أي هدف من أهداف الأمم المتحدة يتعلق بالمياه النظيفة والصرف الصحي؟',['الهدف 2','الهدف 6','الهدف 13','الهدف 14'],1,'يهدف الهدف السادس من أهداف التنمية المستدامة إلى توفير المياه والصرف الصحي للجميع بحلول 2030.'],
+['ما نسبة المياه العذبة من مياه الأرض؟',['نحو 2.5%','نحو 10%','نحو 25%','نحو النصف'],0,'نحو 2.5% فقط، ومعظمها متجمد أو في أعماق الأرض.'],
+['من أين تأتي معظم مياه الشرب في الإمارات؟',['الأنهار','خزانات مياه الأمطار','مياه البحر المحلاة','المياه المعبأة المستوردة'],2,'تحوّل محطات على الساحل مياه الخليج إلى مياه صالحة للشرب.'],
+['ما اسم قنوات المياه القديمة في العين؟',['القنوات','الأفلاج','الوديان','البراجيل'],1,'الأفلاج (مفردها فلج) تنقل المياه الجوفية بالجاذبية، وهي جزء من موقع للتراث العالمي لليونسكو.'],
+['ما أكثر ما يستهلك المياه العذبة في العالم؟',['المنازل','المصانع','الزراعة','أحواض السباحة'],2,'نحو 70% من المياه المأخوذة من الطبيعة تذهب إلى الزراعة.'],
+['كم عدد الأشخاص تقريباً الذين لا يحصلون على مياه شرب آمنة في منازلهم؟',['22 مليون','220 مليون','2.2 مليار','6 مليارات'],2,'نحو 2.2 مليار شخص، أي أكثر من شخص من كل أربعة.'],
+['متى عُقد مؤتمر الأمم المتحدة للمياه الذي سبق مؤتمر 2023؟',['1977','1992','2000','2015'],0,'في مار ديل بلاتا بالأرجنتين عام 1977، ثم انتظر العالم 46 عاماً.'],
+['ما نسبة إعادة استخدام مياه الصرف المعالجة التي تستهدفها الإمارات بحلول 2036؟',['25%','50%','75%','95%'],3,'تستهدف استراتيجية الأمن المائي لدولة الإمارات 2036 إعادة استخدام 95%.'],
+['ما العملية التي تدفع مياه البحر عبر أغشية لإزالة الملح؟',['التبخير','التناضح العكسي','الكلورة','الاستمطار'],1,'التناضح العكسي هو الطريقة الرئيسية في المحطات الحديثة مثل محطة الطويلة.'],
+['ما الهدف من الاستمطار؟',['زيادة هطول الأمطار من السحب','تنظيف مياه البحر','تبريد البحر','إيقاف العواصف الرملية'],0,'يستخدمه المركز الوطني للأرصاد في الإمارات لزيادة الأمطار.']],
+F:['كوب شاي','شريحة خبز','تفاحة','فنجان قهوة','بيضة','كوب حليب (250 مل)','همبرغر','قميص قطني','1 كغ أرز','لوح شوكولاتة 100 غ','1 كغ دجاج','بنطال جينز','1 كغ لحم بقر','1 كغ تمر','1 كغ طماطم','استحمام 10 دقائق'],
+right:(n,x)=>`صحيح! ${n} يحتاج إلى مياه أكثر بـ ${x} مرة.`,rightLess:n=>`صحيح! ${n} يحتاج إلى مياه أقل.`,wrong:s=>`ليس هذه المرة. كانت سلسلتك ${s}. نبدأ من جديد…`,
+S:['دقائق الاستحمام','مرات استخدام السيفون','دقائق تنظيف الأسنان والصنبور مفتوح','دقائق غسل الأطباق والصنبور مفتوح','غسلات الملابس في الأسبوع','أكواب الماء للشرب'],
+within:`رائع: أنت ضمن 50–100 لتر التي تعتبرها الأمم المتحدة كافية للاحتياجات الأساسية.`,biggest:(n,l)=>`أكبر استهلاك لديك هو «${n}» بنحو ${l} لتر. `,
+tips:{sh:`تقليل الاستحمام دقيقتين يوفر نحو 20 لتراً يومياً.`,ds:`املأ وعاءً بدلاً من ترك الصنبور مفتوحاً.`,lw:`انتظر حتى تمتلئ الغسالة.`,fl:`السيفون مزدوج الدفق يستهلك أقل في كل مرة.`,br:`أغلق الصنبور أثناء تنظيف أسنانك.`,dr:`شرب الماء أفضل استخدام له!`},
+P:['إغلاق الصنبور أثناء تنظيف أسناني','تقليل الاستحمام دقيقتين','الإبلاغ عن صنبور يقطر أو إصلاحه','تشغيل الغسالة وغسالة الصحون بحمولة كاملة فقط','حفظ زجاجة ماء في الثلاجة بدلاً من ترك الصنبور يجري ليبرد','إخبار ثلاثة أشخاص عن مؤتمر الأمم المتحدة للمياه'],
+week:l=>`(نحو ${l} لتر في الأسبوع)`,pHead:`تعهدي للمياه بمناسبة مؤتمر الأمم المتحدة للمياه 2026 في أبوظبي:`,pEnd:`كل قطرة مهمة.`,pNone:`أتعلم المزيد عن المياه`,copied:`تم النسخ. الصقه في أي مكان للمشاركة.`,blocked:`منع المتصفح النسخ.`},
+fr:{before:n=>`Commence dans ${n} jour${n>1?'s':''}`,live:d=>`En direct : jour ${d} sur 3`,after:`Tenue du 8 au 10 décembre 2026`,cities:['Mar del Plata','New York','Abou Dhabi'],u:'L',
+facts:[`Le dessalement fournit la majeure partie de l’eau potable des Émirats.`,`Un robinet qui goutte peut gaspiller plus de 15 L par jour.`,`Fermer le robinet en se brossant les dents économise environ 6 L par minute.`,`Seulement environ 2,5 % de l’eau de la Terre est douce.`,`2,2 milliards de personnes n’ont pas d’eau potable sûre chez elles.`,`Les aflaj d’Al Ain ont des milliers d’années.`],
+oil:`Le pétrole pollue l’eau de tous.`,plastic:`Le plastique finit dans la mer.`,salt:`Trop salée pour être bue sans dessalement.`,
+ovT:`Attrapez l’eau propre`,ovP:`Déplacez le bocal avec la souris, le doigt ou les flèches. Attrapez les gouttes bleues, évitez pétrole, plastique et sel.`,start:`Commencer`,again:`Rejouer`,best:n=>`Nouveau record : ${n} gouttes !`,caught:n=>`Vous avez attrapé ${n} gouttes`,jar:l=>`Le bocal contient ${l} L dans le jeu. Chaque vraie goutte économisée, c’est moins d’eau de mer à dessaler.`,
+ok:`Bonne réponse. `,no:`Pas tout à fait. `,next:`Suivant`,result:`Voir le résultat`,final:(c,t)=>`Vous avez ${c} sur ${t}. `+(c>=8?`Expert de l’eau !`:c>=5?`Une belle vague de savoir.`:`Chaque goutte de savoir compte.`),share:`Partagez ce que vous avez appris avec un ami.`,
+Q:[[`Où se tient la Conférence des Nations Unies sur l’eau 2026 ?`,['Expo City Dubaï','ADNEC, Abou Dhabi','New York','Dakar'],1,`Elle a lieu du 8 au 10 décembre 2026 au centre national des expositions d’Abou Dhabi (ADNEC).`],
+[`Quel pays coorganise la conférence avec les Émirats ?`,['Égypte','Arabie saoudite','Sénégal','Kenya'],2,`Le Sénégal et les Émirats coorganisent, reliant l’Afrique de l’Ouest et le Golfe.`],
+[`Quel objectif de l’ONU concerne l’eau potable et l’assainissement ?`,['ODD 2','ODD 6','ODD 13','ODD 14'],1,`L’objectif de développement durable 6 vise l’eau et l’assainissement pour tous d’ici 2030.`],
+[`Quelle part de l’eau de la Terre est douce ?`,['Environ 2,5 %','Environ 10 %','Environ 25 %','Environ la moitié'],0,`Environ 2,5 %, et l’essentiel est gelé ou très profond sous terre.`],
+[`D’où vient la majeure partie de l’eau potable des Émirats ?`,['Des rivières','Des citernes d’eau de pluie','De l’eau de mer dessalée','De bouteilles importées'],2,`Des usines côtières transforment l’eau du Golfe en eau potable.`],
+[`Comment s’appellent les anciens canaux d’eau d’Al Ain ?`,['Qanats','Aflaj','Oueds','Barajeel'],1,`Les aflaj (singulier falaj) amènent l’eau souterraine par gravité et font partie d’un site du patrimoine mondial de l’UNESCO.`],
+[`Qu’est-ce qui consomme le plus d’eau douce dans le monde ?`,['Les foyers','Les usines','L’agriculture','Les piscines'],2,`Environ 70 % de l’eau prélevée dans la nature va à l’agriculture.`],
+[`Combien de personnes environ n’ont pas d’eau potable sûre chez elles ?`,['22 millions','220 millions','2,2 milliards','6 milliards'],2,`Environ 2,2 milliards de personnes, plus d’une sur quatre.`],
+[`Quand a eu lieu la conférence de l’ONU sur l’eau avant 2023 ?`,['1977','1992','2000','2015'],0,`À Mar del Plata, en Argentine, en 1977. Le monde a ensuite attendu 46 ans.`],
+[`Quelle part des eaux usées traitées les Émirats veulent-ils réutiliser d’ici 2036 ?`,['25 %','50 %','75 %','95 %'],3,`La Stratégie de sécurité hydrique des Émirats 2036 vise 95 %.`],
+[`Quel procédé pousse l’eau de mer à travers des membranes pour retirer le sel ?`,['L’évaporation','L’osmose inverse','La chloration','L’ensemencement des nuages'],1,`L’osmose inverse est la méthode principale des usines récentes comme Taweelah.`],
+[`À quoi sert l’ensemencement des nuages ?`,['Faire pleuvoir davantage','Nettoyer l’eau de mer','Refroidir la mer','Arrêter les tempêtes de sable'],0,`Le Centre national de météorologie des Émirats l’utilise pour augmenter les pluies.`]],
+F:['Une tasse de thé','Une tranche de pain','Une pomme','Une tasse de café','Un œuf','Un verre de lait (250 ml)','Un hamburger','Un t-shirt en coton','1 kg de riz','Une tablette de chocolat de 100 g','1 kg de poulet','Un jean','1 kg de bœuf','1 kg de dattes','1 kg de tomates','Une douche de 10 minutes'],
+right:(n,x)=>`Exact ! ${n} demande ${x} fois plus d’eau.`,rightLess:n=>`Exact ! ${n} demande moins d’eau.`,wrong:s=>`Pas cette fois. Votre série était de ${s}. On recommence…`,
+S:['Minutes de douche','Chasses d’eau','Minutes de brossage robinet ouvert','Minutes de vaisselle robinet ouvert','Lessives par semaine','Verres d’eau bus'],
+within:`Bravo : vous êtes dans les 50 à 100 L que l’ONU compte pour les besoins de base.`,biggest:(n,l)=>`Votre plus gros poste est « ${n} », environ ${l} L. `,
+tips:{sh:`Deux minutes de moins font économiser environ 20 L par jour.`,ds:`Remplissez une bassine au lieu de laisser couler.`,lw:`Attendez d’avoir des machines pleines.`,fl:`Une chasse double débit consomme moins.`,br:`Fermez le robinet pendant le brossage.`,dr:`Boire de l’eau, c’est la meilleure utilisation !`},
+P:['Fermer le robinet en me brossant les dents','Prendre des douches 2 minutes plus courtes','Signaler ou réparer un robinet qui goutte','Lancer lave-linge et lave-vaisselle uniquement pleins','Garder une bouteille au frais plutôt que laisser couler le robinet','Parler de la Conférence de l’ONU sur l’eau à trois personnes'],
+week:l=>`(environ ${l} L par semaine)`,pHead:`Mon engagement pour l’eau, Conférence des Nations Unies sur l’eau 2026 à Abou Dhabi :`,pEnd:`Chaque goutte compte.`,pNone:`En apprendre plus sur l’eau`,copied:`Copié. Collez-le où vous voulez.`,blocked:`Le navigateur a bloqué la copie.`}};
+
+let lang=store.get('lang','en');if(!L[lang])lang='en';
+const T=()=>L[lang];
+const num=n=>n.toLocaleString(lang==='fr'?'fr-FR':'en-US');
+const EN={};
+function applyStatic(){document.querySelectorAll('[data-i]').forEach(el=>{const k=el.dataset.i;if(!(k in EN))EN[k]=el.innerHTML;el.innerHTML=lang==='en'?EN[k]:(I[lang][k]??EN[k])})}
+
+// status + timeline
+function renderStatus(){const now=new Date(),day0=new Date(2026,11,8),diff=Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-day0)/864e5);
+ $('status').textContent=diff<0?T().before(-diff):diff<3?T().live(diff+1):T().after}
+const y0=1972,y1=2030,pos=y=>(y-y0)/(y1-y0)*100;
+function renderTl(){const c=T().cities;$('tl').innerHTML='<div class="axis"></div><div class="dec" style="left:'+pos(2018)+'%;width:'+(pos(2028)-pos(2018))+'%"></div>'+
+ [[1977,0,''],[2023,1,'up'],[2026,2,'now']].map(([y,i,cl])=>'<div class="m '+cl+'" style="left:'+pos(y)+'%"><i></i><b>'+y+'</b>'+c[i]+'</div>').join('')}
+$('drops').innerHTML=Array.from({length:100},(_,i)=>'<i class="'+(i<2?'f':i===2?'h':'')+'"></i>').join('');
+
+// tabs
+const tabs=[...document.querySelectorAll('.tabs button')];
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>{x.setAttribute('aria-selected',x===b);$(x.dataset.t).hidden=x!==b});if(b.dataset.t==='g1')size()}));
+
+// ---- Game 1: drop catcher
+const cv=$('cv'),cx=cv.getContext('2d'),wrap=$('cvw');
+let W=0,H=0,g={run:false,score:0,lives:3,t:40,jar:.5,items:[],spawn:0,last:0},keys={},fi=0,ended=false;
+function size(){const r=wrap.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);draw()}
+const ro=new ResizeObserver(size);ro.observe(wrap);
+function drop(x,y,r,c){cx.beginPath();cx.moveTo(x,y-r*2);cx.bezierCurveTo(x+r*1.1,y-r*.6,x+r,y+r,x,y+r);cx.bezierCurveTo(x-r,y+r,x-r*1.1,y-r*.6,x,y-r*2);cx.fillStyle=c;cx.fill()}
+function item(o){const r=Math.max(10,W/48);
+ if(o.k==='w'){drop(o.x,o.y,r,'#5fb0ef');cx.fillStyle='#fff';cx.beginPath();cx.arc(o.x-r*.35,o.y-r*.1,r*.22,0,7);cx.fill()}
+ else if(o.k==='o'){drop(o.x,o.y,r,'#3b2a1a');cx.fillStyle='#7a5a3a';cx.beginPath();cx.arc(o.x-r*.3,o.y,r*.2,0,7);cx.fill()}
+ else if(o.k==='p'){cx.save();cx.translate(o.x,o.y);cx.rotate(o.a);cx.fillStyle='#e9f2f8';cx.fillRect(-r*.5,-r*1.2,r,r*2.2);cx.fillStyle='#d7262e';cx.fillRect(-r*.3,-r*1.6,r*.6,r*.45);cx.fillStyle='#8fb3cf';cx.fillRect(-r*.5,-r*.3,r,r*.5);cx.restore()}
+ else{cx.save();cx.translate(o.x,o.y);cx.rotate(o.a);cx.fillStyle='#ffffff';cx.fillRect(-r*.6,-r*.6,r*1.2,r*1.2);cx.strokeStyle='#b9cddf';cx.strokeRect(-r*.6,-r*.6,r*1.2,r*1.2);cx.restore()}}
+function draw(){if(!W)return;
+ const sk=cx.createLinearGradient(0,0,0,H);sk.addColorStop(0,'#0b3f6e');sk.addColorStop(1,'#2d7cc0');cx.fillStyle=sk;cx.fillRect(0,0,W,H);
+ cx.fillStyle='#ffd27a';cx.globalAlpha=.85;cx.beginPath();cx.arc(W*.85,H*.18,Math.min(W,H)*.08,0,7);cx.fill();cx.globalAlpha=1;
+ cx.fillStyle='#e8c789';cx.beginPath();cx.moveTo(0,H);cx.lineTo(0,H*.88);cx.quadraticCurveTo(W*.3,H*.8,W*.55,H*.9);cx.quadraticCurveTo(W*.8,H*.84,W,H*.9);cx.lineTo(W,H);cx.fill();
+ g.items.forEach(item);
+ const jw=Math.max(60,W*.12),jh=jw*.9,jx=g.jar*W,jy=H*.9-jh;
+ cx.fillStyle='#ffffff30';cx.strokeStyle='#fff';cx.lineWidth=3;cx.beginPath();cx.roundRect(jx-jw/2,jy,jw,jh,[4,4,14,14]);cx.fill();
+ const lvl=Math.min(1,g.score/30);if(lvl>0){cx.fillStyle='#1f7bd0';cx.beginPath();cx.roundRect(jx-jw/2+4,jy+jh-(jh-8)*lvl-4,jw-8,(jh-8)*lvl,[2,2,10,10]);cx.fill()}
+ cx.beginPath();cx.roundRect(jx-jw/2,jy,jw,jh,[4,4,14,14]);cx.stroke();cx.fillStyle='#fff';cx.fillRect(jx-jw/2-4,jy-6,jw+8,8)}
+function seed(){g.items=[{k:'w',x:W*.25,y:H*.3},{k:'o',x:W*.45,y:H*.5},{k:'w',x:W*.65,y:H*.22},{k:'p',x:W*.78,y:H*.55,a:.4},{k:'s',x:W*.15,y:H*.6,a:.3}];draw()}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2600)}
+function hud(){$('sc').textContent=g.score;$('lv').textContent=g.lives;$('tm').textContent=Math.ceil(g.t)+(lang==='ar'?' ث':' s');$('bs').textContent=store.get('best',0)}
+function overlay(){if(!ended){$('ovt').textContent=T().ovT;$('ovp').textContent=T().ovP;$('go').textContent=T().start}else{const b=store.get('best',0);$('ovt').textContent=g.score>=b&&g.score>0&&g.newBest?T().best(g.score):T().caught(g.score);$('ovp').textContent=T().jar(num(g.score*0.5));$('go').textContent=T().again}}
+function start(){g={run:true,score:0,lives:3,t:40,jar:.5,items:[],spawn:0,last:performance.now()};$('ov').hidden=true;hud();requestAnimationFrame(loop)}
+function end(){g.run=false;ended=true;const b=store.get('best',0);g.newBest=g.score>b;if(g.newBest)store.set('best',g.score);hud();overlay();$('ov').hidden=false}
+function loop(t){if(!g.run)return;const dt=Math.min(.05,(t-g.last)/1000);g.last=t;g.t-=dt;
+ const sp=1+(40-g.t)/25;if(keys.ArrowLeft)g.jar-=dt*.9;if(keys.ArrowRight)g.jar+=dt*.9;g.jar=Math.max(.06,Math.min(.94,g.jar));
+ g.spawn-=dt;if(g.spawn<=0){const r=Math.random(),k=r<.6?'w':r<.75?'o':r<.88?'p':'s';g.items.push({k,x:W*(.05+Math.random()*.9),y:-20,v:H*(.22+Math.random()*.18)*sp,a:Math.random()*6});g.spawn=.55/sp}
+ const jw=Math.max(60,W*.12),jx=g.jar*W,jy=H*.9-jw*.9;
+ g.items=g.items.filter(o=>{o.y+=o.v*dt;o.a+=dt;if(o.y>jy-6&&o.y<jy+20&&Math.abs(o.x-jx)<jw/2){if(o.k==='w'){g.score++;if(g.score%6===0)toast(T().facts[fi++%T().facts.length])}else{g.lives--;toast(o.k==='o'?T().oil:o.k==='p'?T().plastic:T().salt)}return false}return o.y<H+30});
+ draw();hud();if(g.lives<=0||g.t<=0)end();else requestAnimationFrame(loop)}
+$('go').addEventListener('click',start);
+wrap.addEventListener('pointermove',e=>{const r=wrap.getBoundingClientRect();g.jar=Math.max(.06,Math.min(.94,(e.clientX-r.left)/r.width));if(!g.run)draw()});
+addEventListener('keydown',e=>{if(g.run&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){keys[e.key]=true;e.preventDefault()}});
+addEventListener('keyup',e=>{keys[e.key]=false});
+
+// ---- Game 2: quiz
+let qi=0,qc=0,qs=[],qdone=false;
+function qstart(){const Q=T().Q;qs=Q.map((q,i)=>[Math.random(),i]).sort((a,b)=>a[0]-b[0]).slice(0,10).map(x=>Q[x[1]]);qi=0;qc=0;qdone=false;$('qt').textContent=qs.length;qshow()}
+function qshow(){const q=qs[qi];$('qn').textContent=qi+1;$('qc').textContent=qc;$('qp').style.width=(qi/qs.length*100)+'%';$('qq').textContent=q[0];$('qw').textContent='';$('qnext').hidden=true;
+ $('qo').innerHTML=q[1].map((o,i)=>'<button data-i2="'+i+'"></button>').join('');[...$('qo').children].forEach((b,i)=>b.textContent=q[1][i])}
+$('qo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const q=qs[qi],i=+b.dataset.i2;
+ [...$('qo').children].forEach((x,j)=>{x.disabled=true;if(j===q[2])x.classList.add('ok')});if(i!==q[2])b.classList.add('no');else qc++;
+ $('qc').textContent=qc;$('qw').textContent=(i===q[2]?T().ok:T().no)+q[3];$('qnext').hidden=false;$('qnext').textContent=qi<qs.length-1?T().next:T().result;$('qnext').focus()});
+$('qnext').addEventListener('click',()=>{if(qdone){qstart();return}
+ if(qi<qs.length-1){qi++;qshow()}else{qdone=true;$('qp').style.width='100%';$('qq').textContent=T().final(qc,qs.length);$('qo').innerHTML='';$('qw').textContent=T().share;$('qnext').textContent=T().again}});
+
+// ---- Game 3: more or less
+const FV=[27,40,125,130,200,255,2400,2500,2500,1700,4300,8000,15400,2300,210,100];
+let ha,hb,hs=0,hbusy=false;
+const fmt=n=>num(n)+' '+T().u;
+function hpick(){let b;do b=Math.floor(Math.random()*FV.length);while(b===ha||FV[b]===FV[ha]);return b}
+function hshow(){const F=T().F;$('ha').textContent=F[ha];$('hal').textContent=fmt(FV[ha]);$('hbn').textContent=F[hb];$('hs').textContent=hs;$('hb').textContent=store.get('hl',0)}
+function hnew(keep){hbusy=false;ha=keep??Math.floor(Math.random()*FV.length);hb=hpick();$('hbl').textContent='?';$('hw').textContent='';[...$('hbt').children].forEach(b=>b.disabled=false);hshow()}
+$('hbt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||hbusy)return;hbusy=true;[...$('hbt').children].forEach(x=>x.disabled=true);
+ const up=FV[hb]>FV[ha],ok=(+b.dataset.g===1)===up,F=T().F;$('hbl').textContent=fmt(FV[hb]);
+ if(ok){hs++;if(hs>store.get('hl',0))store.set('hl',hs);$('hw').textContent=up?T().right(F[hb],num(+(FV[hb]/FV[ha]).toFixed(1))):T().rightLess(F[hb]);setTimeout(()=>hnew(hb),1600)}
+ else{$('hw').textContent=T().wrong(hs);hs=0;setTimeout(()=>hnew(),2200)}
+ $('hs').textContent=hs;$('hb').textContent=store.get('hl',0)});
+
+// ---- Game 4: water day
+const S=[['sh',0,30,8,10],['fl',0,12,5,6],['br',0,6,2,6],['ds',0,30,10,6],['lw',0,14,4,70/7],['dr',0,15,8,.25]];
+const sv=store.get('calc',{});
+$('sliders').innerHTML=S.map(s=>'<div class="sl"><label for="s_'+s[0]+'"><span id="sn_'+s[0]+'"></span><output id="o_'+s[0]+'"></output></label><input type="range" id="s_'+s[0]+'" min="'+s[1]+'" max="'+s[2]+'" value="'+(sv[s[0]]??s[3])+'"></div>').join('');
+function calc(){let t=0;const o={};S.forEach((s,i)=>{const v=+$('s_'+s[0]).value;o[s[0]]=v;$('sn_'+s[0]).textContent=T().S[i];$('o_'+s[0]).textContent=v;t+=v*s[4]});store.set('calc',o);t=Math.round(t);
+ $('tot').textContent=num(t);$('totu').textContent=T().u;const mx=Math.max(300,t*1.1);$('tw').style.height=Math.min(100,t/mx*100)+'%';
+ $('tl1').style.bottom=(100/mx*100)+'%';$('tl2').style.bottom=(50/mx*100)+'%';$('tl1').textContent='100 '+T().u;$('tl2').textContent='50 '+T().u;
+ const bi=S.map((s,i)=>[i,o[s[0]]*s[4]]).sort((a,b)=>b[1]-a[1])[0];
+ $('tip').textContent=t<=100?T().within:T().biggest(T().S[bi[0]],num(Math.round(bi[1])))+T().tips[S[bi[0]][0]]}
+S.forEach(s=>$('s_'+s[0]).addEventListener('input',calc));
+
+// ---- Pledge
+const PV=[42,140,105,70,20,0];
+let ps=store.get('pledge',[]);
+function renderPl(){$('pl').innerHTML=PV.map((v,i)=>'<label><input type="checkbox" id="p'+i+'"'+(ps.includes(i)?' checked':'')+'><span id="pt'+i+'"></span></label>').join('');
+ PV.forEach((v,i)=>{$('pt'+i).textContent=T().P[i]+(v?' '+T().week(v):'');$('p'+i).addEventListener('change',pl)});pl()}
+function pl(){ps=PV.map((v,i)=>$('p'+i).checked?i:-1).filter(i=>i>=0);store.set('pledge',ps);$('saved').textContent=num(ps.reduce((a,i)=>a+PV[i],0))+' '+T().u}
+$('copy').addEventListener('click',async()=>{const txt=T().pHead+'\n'+(ps.length?ps.map(i=>'- '+T().P[i]).join('\n'):'- '+T().pNone)+'\n'+T().pEnd;
+ try{await navigator.clipboard.writeText(txt);$('cmsg').textContent=T().copied}catch(e){$('cmsg').textContent=T().blocked}});
+
+// ---- Language
+function setLang(l){lang=l;store.set('lang',l);const h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ applyStatic();renderStatus();renderTl();overlay();hud();if(!g.run)draw();qstart();if(ha==null)hnew();else{hshow();if($('hbl').textContent!=='?')$('hbl').textContent=fmt(FV[hb])}calc();renderPl();$('cmsg').textContent=''}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+setLang(lang);
+requestAnimationFrame(()=>{size();seed()});
+}
+</script>
+</body>
+</html>
